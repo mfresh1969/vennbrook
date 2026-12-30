@@ -19,4 +19,4 @@ Mail for the domain stays on 20i StackMail: its MX, SPF, DKIM, DMARC and StackMa
 
 ## Status
 
-Preview on workers.dev. The custom domain routes in `wrangler.jsonc` are turned on at go-live.
+Live on Cloudflare since 30 December 2026. Mail for the domain is still on 20i, so keep the 20i package.

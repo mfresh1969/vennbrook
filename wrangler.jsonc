@@ -20,11 +20,10 @@
     "CONTACT_FROM": "website@vennbrook.co.uk",
     "THANKS_PATH": "/"
   },
-  // Turned on at go-live, once the Cloudflare zone is active.
-  // "routes": [
-  //   { "pattern": "vennbrook.co.uk", "custom_domain": true },
-  //   { "pattern": "www.vennbrook.co.uk", "custom_domain": true }
-  // ],
+  "routes": [
+    { "pattern": "vennbrook.co.uk", "custom_domain": true },
+    { "pattern": "www.vennbrook.co.uk", "custom_domain": true }
+  ],
   "workers_dev": true,
   "observability": { "enabled": true }
 }
