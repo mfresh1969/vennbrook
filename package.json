@@ -1,0 +1,18 @@
+{
+  "name": "vennbrook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "preview": "eleventy && wrangler dev",
+    "deploy": "eleventy && wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.2",
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  // One Worker per site. Workers Builds runs `npm run build` then deploys this.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "vennbrook",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./_site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": true
+  },
+  // On the Workers Free plan the binding can only send to verified destination addresses.
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "SITE_NAME": "Vennbrook Consulting",
+    "CANONICAL_HOST": "vennbrook.co.uk",
+    "CONTACT_TO": "hello@vennbrook.co.uk",
+    "CONTACT_FROM": "website@vennbrook.co.uk",
+    "THANKS_PATH": "/"
+  },
+  // Turned on at go-live, once the Cloudflare zone is active.
+  // "routes": [
+  //   { "pattern": "vennbrook.co.uk", "custom_domain": true },
+  //   { "pattern": "www.vennbrook.co.uk", "custom_domain": true }
+  // ],
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}

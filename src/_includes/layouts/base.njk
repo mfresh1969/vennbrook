@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set pageTitle = seoTitle or (title + " | " + site.name) %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  {% if noindex %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ page.url | absoluteUrl(site.url) }}">{% endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:url" content="{{ page.url | absoluteUrl(site.url) }}">
+  <meta property="og:image" content="{{ '/assets/img/share.jpg' | absoluteUrl(site.url) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+  <link rel="icon" href="/assets/img/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/NoiGrotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css?v={{ build.version }}">
+  {% if isHome %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"{{ site.name }}","url":"{{ site.url }}/","telephone":"+447866721665","email":"{{ site.email }}","image":"{{ site.url }}/assets/img/share.jpg","founder":{"@type":"Person","name":"Fiona Vennbrook"},"sameAs":["{{ site.linkedin }}"],"address":{"@type":"PostalAddress","streetAddress":"Kensington Park Road","addressLocality":"Bristol","addressCountry":"GB"}}
+  </script>
+  {% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to main content</a>
+  {% set home = "" if isHome else "/" %}
+  <header class="site-header" data-header>
+    <a href="/">{% include "logo.njk" %}</a>
+    <p>Career Change Support Services</p>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span></button>
+    <nav id="nav" aria-label="Main">
+      <a href="{{ home }}#about">About Me</a>
+      <a href="{{ home }}#candidates">For Candidates</a>
+      <a href="{{ home }}#business">For Business</a>
+      <a href="{{ home }}#candidates">Rates</a>
+      <a href="{{ home }}#talk">Let's Talk</a>
+    </nav>
+  </header>
+  <main id="content">
+{{ content | safe }}
+  </main>
+  <footer class="site-footer">
+    <a href="/">{% include "logo.njk" %}</a>
+    <p class="footer-contact"><a href="{{ site.linkedin }}" target="_blank" rel="noopener">{% include "icon-linkedin.njk" %}Connect with Fiona</a><a href="{{ site.phoneHref }}">{% include "icon-phone.njk" %}{{ site.phone }}</a></p>
+    <p class="footer-links"><span><b>©</b> {{ build.date.getFullYear() }} | Vennbrook Consulting - All rights reserved</span><a href="/privacy-policy/">Privacy Policy</a><a href="/cookie-policy/">Cookie Policy</a><a href="https://mediafresh.co.uk/">Site Design and Development | Mediafresh</a></p>
+  </footer>
+  <script src="/assets/js/site.js?v={{ build.version }}" defer></script>
+  {% if isHome %}
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script src="/assets/js/contact.js?v={{ build.version }}" defer></script>
+  {% endif %}
+</body>
+</html>

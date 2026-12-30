@@ -1,0 +1,18 @@
+<form method="post" action="/api/contact" data-contact-form>
+<label for="cf-first">First Name <b aria-hidden="true">*</b></label>
+<input id="cf-first" name="first_name" type="text" autocomplete="given-name" required maxlength="100">
+<label for="cf-last">Last Name</label>
+<input id="cf-last" name="last_name" type="text" autocomplete="family-name" maxlength="100">
+<label for="cf-email">Email <b aria-hidden="true">*</b></label>
+<input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="320">
+<label for="cf-phone">Phone</label>
+<input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+<label for="cf-message">Your Enquiry <b aria-hidden="true">*</b></label>
+<textarea id="cf-message" name="message" rows="5" required maxlength="10000"></textarea>
+<label class="consent"><input name="consent" type="checkbox" value="yes" required><span>I consent to Vennbrook Consulting storing my submitted information so they can respond to my enquiry <b aria-hidden="true">*</b></span></label>
+{# Honeypot: hidden from people, bots fill it in #}
+<div class="hp" aria-hidden="true"><label for="cf-website">Website</label><input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div class="cf-turnstile" data-sitekey="{{ site.turnstileSiteKey }}" data-theme="light"></div>
+<button type="submit">Submit</button>
+<p class="form-status" role="status" aria-live="polite"></p>
+</form>
